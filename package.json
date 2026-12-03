@@ -1,0 +1,26 @@
+{
+  "name": "drone-locator",
+  "private": true,
+  "description": "Locate the camera of aerial photos and videos on photorealistic 3D tiles.",
+  "workspaces": [
+    "apps/client",
+    "tests/e2e"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev -w apps/client",
+    "build": "npm run build -w apps/client",
+    "lint": "npm run lint -w apps/client",
+    "typecheck": "npm run typecheck -w apps/client",
+    "test": "npm run test -w apps/client",
+    "e2e": "npm run test -w tests/e2e",
+    "contract": "npm run contract -w apps/client",
+    "dev:server-demo": "cd apps/server && $HOME/Library/Python/3.11/bin/uv run --env-file demo.env uvicorn locator.root.main:app --host 127.0.0.1 --port 8010",
+    "dev:server": "cd apps/server && $HOME/Library/Python/3.11/bin/uv run uvicorn locator.root.main:app --host 127.0.0.1 --port 8000",
+    "dev:client-demo": "API_TARGET=http://127.0.0.1:8010 PORT=5174 npm run dev -w apps/client",
+    "dev:server-ion": "cd apps/server && LOCATOR_TILESET__KIND=ion LOCATOR_DATA_DIR=./var/real $HOME/Library/Python/3.11/bin/uv run uvicorn locator.root.main:app --host 127.0.0.1 --port 8030",
+    "dev:client-real": "API_TARGET=http://127.0.0.1:8030 PORT=5175 npm run dev -w apps/client"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,14 @@
+**/node_modules
+**/.venv
+**/var
+**/__pycache__
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+apps/client/dist
+tests/e2e/test-results
+tests/e2e/playwright-report
+demo-media
+spikes
+.git
+**/.env

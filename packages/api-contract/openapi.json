@@ -1,0 +1,1857 @@
+{
+  "components": {
+    "schemas": {
+      "AltitudeDto": {
+        "properties": {
+          "aglM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aglm"
+          },
+          "ellipsoidM": {
+            "title": "Ellipsoidm",
+            "type": "number"
+          },
+          "groundM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Groundm"
+          },
+          "mslM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mslm"
+          }
+        },
+        "required": [
+          "ellipsoidM",
+          "mslM",
+          "groundM",
+          "aglM"
+        ],
+        "title": "AltitudeDto",
+        "type": "object"
+      },
+      "Body_create_upload_job_api_jobs_post": {
+        "properties": {
+          "allowAi": {
+            "default": true,
+            "title": "Allowai",
+            "type": "boolean"
+          },
+          "clipEnd": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Video only: where it ends (s); omit for the end",
+            "title": "Clipend"
+          },
+          "clipStart": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Video only: where the flight to locate starts (s)",
+            "title": "Clipstart"
+          },
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "A photo or video",
+            "title": "File",
+            "type": "string"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          },
+          "refineGps": {
+            "default": false,
+            "title": "Refinegps",
+            "type": "boolean"
+          },
+          "sidecar": {
+            "anyOf": [
+              {
+                "contentMediaType": "application/octet-stream",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional DJI .SRT flight log",
+            "title": "Sidecar"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_upload_job_api_jobs_post",
+        "type": "object"
+      },
+      "CaptureDto": {
+        "properties": {
+          "capturedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capturedat"
+          },
+          "hasGps": {
+            "title": "Hasgps",
+            "type": "boolean"
+          },
+          "hasTelemetry": {
+            "title": "Hastelemetry",
+            "type": "boolean"
+          },
+          "intrinsicsNote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intrinsicsnote"
+          },
+          "make": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Make"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "required": [
+          "make",
+          "model",
+          "capturedAt",
+          "hasGps",
+          "hasTelemetry"
+        ],
+        "title": "CaptureDto",
+        "type": "object"
+      },
+      "ChooseClipRequestDto": {
+        "properties": {
+          "durationS": {
+            "title": "Durations",
+            "type": "number"
+          },
+          "kind": {
+            "const": "choose_clip",
+            "default": "choose_clip",
+            "title": "Kind",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "suggested": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "takes": {
+            "description": "Continuous takes (start, end) between the cuts found",
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Takes",
+            "type": "array"
+          },
+          "videoUrl": {
+            "title": "Videourl",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "videoUrl",
+          "durationS",
+          "takes",
+          "suggested"
+        ],
+        "title": "ChooseClipRequestDto",
+        "type": "object"
+      },
+      "ChooseRegionRequestDto": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/RegionDto"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "kind": {
+            "const": "choose_region",
+            "default": "choose_region",
+            "title": "Kind",
+            "type": "string"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "candidates"
+        ],
+        "title": "ChooseRegionRequestDto",
+        "type": "object"
+      },
+      "ClipAnswerDto": {
+        "properties": {
+          "endS": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None: to the end of the video",
+            "title": "Ends"
+          },
+          "kind": {
+            "const": "clip",
+            "default": "clip",
+            "title": "Kind",
+            "type": "string"
+          },
+          "startS": {
+            "minimum": 0.0,
+            "title": "Starts",
+            "type": "number"
+          }
+        },
+        "required": [
+          "startS"
+        ],
+        "title": "ClipAnswerDto",
+        "type": "object"
+      },
+      "ClipDto": {
+        "properties": {
+          "endS": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None: to the end of the video",
+            "title": "Ends"
+          },
+          "startS": {
+            "minimum": 0.0,
+            "title": "Starts",
+            "type": "number"
+          }
+        },
+        "required": [
+          "startS"
+        ],
+        "title": "ClipDto",
+        "type": "object"
+      },
+      "ConfidenceDto": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "level": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "level",
+          "label",
+          "reasons"
+        ],
+        "title": "ConfidenceDto",
+        "type": "object"
+      },
+      "ConfigDto": {
+        "properties": {
+          "aiGeolocation": {
+            "title": "Aigeolocation",
+            "type": "boolean"
+          },
+          "aiProvider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aiprovider"
+          },
+          "demo": {
+            "title": "Demo",
+            "type": "boolean"
+          },
+          "maxUploadMb": {
+            "title": "Maxuploadmb",
+            "type": "integer"
+          },
+          "placeSearch": {
+            "default": false,
+            "description": "GET /api/places can answer",
+            "title": "Placesearch",
+            "type": "boolean"
+          },
+          "samples": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SampleDto"
+            },
+            "title": "Samples",
+            "type": "array"
+          },
+          "tileset": {
+            "$ref": "#/components/schemas/TilesetConfigDto"
+          },
+          "youtube": {
+            "title": "Youtube",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tileset",
+          "aiGeolocation",
+          "aiProvider",
+          "youtube",
+          "maxUploadMb",
+          "demo"
+        ],
+        "title": "ConfigDto",
+        "type": "object"
+      },
+      "CreateLinkJobDto": {
+        "properties": {
+          "allowAi": {
+            "default": true,
+            "title": "Allowai",
+            "type": "boolean"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          },
+          "url": {
+            "maxLength": 500,
+            "minLength": 8,
+            "pattern": "^https?://",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "CreateLinkJobDto",
+        "type": "object"
+      },
+      "ErrorDto": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDto",
+        "type": "object"
+      },
+      "EstimateDto": {
+        "properties": {
+          "altitude": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AltitudeDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceDto"
+          },
+          "lookAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GeoPointDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pose": {
+            "$ref": "#/components/schemas/PoseDto"
+          },
+          "provenance": {
+            "title": "Provenance",
+            "type": "string"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QualityDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "t": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "T"
+          }
+        },
+        "required": [
+          "pose",
+          "provenance",
+          "confidence",
+          "altitude",
+          "quality",
+          "lookAt",
+          "t"
+        ],
+        "title": "EstimateDto",
+        "type": "object"
+      },
+      "EventDto": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seq",
+          "at",
+          "stage",
+          "kind",
+          "message",
+          "data"
+        ],
+        "title": "EventDto",
+        "type": "object"
+      },
+      "GeoPointDto": {
+        "properties": {
+          "height": {
+            "default": 0.0,
+            "title": "Height",
+            "type": "number"
+          },
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "title": "GeoPointDto",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "JobDto": {
+        "properties": {
+          "allowAi": {
+            "title": "Allowai",
+            "type": "boolean"
+          },
+          "artifacts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Artifacts",
+            "type": "object"
+          },
+          "capture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CaptureDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clip": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClipDto"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The part of the video being located; None: not chosen yet"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventDto"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "media": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingInput": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "choose_clip": "#/components/schemas/ChooseClipRequestDto",
+                    "choose_region": "#/components/schemas/ChooseRegionRequestDto",
+                    "pair_points": "#/components/schemas/PairPointsRequestDto"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ChooseClipRequestDto"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ChooseRegionRequestDto"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PairPointsRequestDto"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pendinginput"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ResultDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "awaiting_input",
+              "done",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "stage",
+          "createdAt",
+          "updatedAt",
+          "media",
+          "sourceUrl",
+          "hint",
+          "allowAi",
+          "clip",
+          "capture",
+          "pendingInput",
+          "result",
+          "error",
+          "events",
+          "artifacts"
+        ],
+        "title": "JobDto",
+        "type": "object"
+      },
+      "MediaDto": {
+        "properties": {
+          "filename": {
+            "title": "Filename",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "photo",
+              "video"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "filename",
+          "url"
+        ],
+        "title": "MediaDto",
+        "type": "object"
+      },
+      "PairPointsRequestDto": {
+        "properties": {
+          "imageHeight": {
+            "title": "Imageheight",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "title": "Imageurl",
+            "type": "string"
+          },
+          "imageWidth": {
+            "title": "Imagewidth",
+            "type": "integer"
+          },
+          "kind": {
+            "const": "pair_points",
+            "default": "pair_points",
+            "title": "Kind",
+            "type": "string"
+          },
+          "minPairs": {
+            "title": "Minpairs",
+            "type": "integer"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "region": {
+            "$ref": "#/components/schemas/RegionDto"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionDto"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "question",
+          "imageUrl",
+          "imageWidth",
+          "imageHeight",
+          "region",
+          "suggestions",
+          "minPairs"
+        ],
+        "title": "PairPointsRequestDto",
+        "type": "object"
+      },
+      "PlaceDto": {
+        "description": "A place-search hit: where to fly the map, and whether it is precise enough to pin.",
+        "properties": {
+          "center": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          },
+          "detail": {
+            "description": "The rest of the address, to tell same-named places apart",
+            "title": "Detail",
+            "type": "string"
+          },
+          "isLandmark": {
+            "title": "Islandmark",
+            "type": "boolean"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "radiusM": {
+            "title": "Radiusm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "detail",
+          "center",
+          "radiusM",
+          "isLandmark"
+        ],
+        "title": "PlaceDto",
+        "type": "object"
+      },
+      "PointPairDto": {
+        "properties": {
+          "pixel": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Pixel",
+            "type": "array"
+          },
+          "world": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          }
+        },
+        "required": [
+          "pixel",
+          "world"
+        ],
+        "title": "PointPairDto",
+        "type": "object"
+      },
+      "PointPairsAnswerDto": {
+        "properties": {
+          "kind": {
+            "const": "point_pairs",
+            "default": "point_pairs",
+            "title": "Kind",
+            "type": "string"
+          },
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/PointPairDto"
+            },
+            "maxItems": 40,
+            "minItems": 4,
+            "title": "Pairs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "pairs"
+        ],
+        "title": "PointPairsAnswerDto",
+        "type": "object"
+      },
+      "PoseDto": {
+        "properties": {
+          "direction": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Direction",
+            "type": "array"
+          },
+          "ecef": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Ecef",
+            "type": "array"
+          },
+          "heading": {
+            "title": "Heading",
+            "type": "number"
+          },
+          "hfov": {
+            "title": "Hfov",
+            "type": "number"
+          },
+          "imageHeight": {
+            "title": "Imageheight",
+            "type": "integer"
+          },
+          "imageWidth": {
+            "title": "Imagewidth",
+            "type": "integer"
+          },
+          "pitch": {
+            "title": "Pitch",
+            "type": "number"
+          },
+          "position": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          },
+          "roll": {
+            "title": "Roll",
+            "type": "number"
+          },
+          "up": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Up",
+            "type": "array"
+          },
+          "vfov": {
+            "title": "Vfov",
+            "type": "number"
+          }
+        },
+        "required": [
+          "position",
+          "ecef",
+          "direction",
+          "up",
+          "heading",
+          "pitch",
+          "roll",
+          "hfov",
+          "vfov",
+          "imageWidth",
+          "imageHeight"
+        ],
+        "title": "PoseDto",
+        "type": "object"
+      },
+      "QualityDto": {
+        "properties": {
+          "coverage": {
+            "title": "Coverage",
+            "type": "number"
+          },
+          "inliers": {
+            "title": "Inliers",
+            "type": "integer"
+          },
+          "reprojectionPx": {
+            "title": "Reprojectionpx",
+            "type": "number"
+          },
+          "uncertaintyM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uncertaintym"
+          }
+        },
+        "required": [
+          "inliers",
+          "reprojectionPx",
+          "coverage",
+          "uncertaintyM"
+        ],
+        "title": "QualityDto",
+        "type": "object"
+      },
+      "RegionAnswerDto": {
+        "properties": {
+          "center": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          },
+          "kind": {
+            "const": "region",
+            "default": "region",
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "default": "your pin",
+            "maxLength": 200,
+            "title": "Label",
+            "type": "string"
+          },
+          "radiusM": {
+            "default": 400.0,
+            "exclusiveMinimum": 10.0,
+            "maximum": 50000.0,
+            "title": "Radiusm",
+            "type": "number"
+          }
+        },
+        "required": [
+          "center"
+        ],
+        "title": "RegionAnswerDto",
+        "type": "object"
+      },
+      "RegionDto": {
+        "properties": {
+          "center": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "radiusM": {
+            "title": "Radiusm",
+            "type": "number"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "center",
+          "radiusM",
+          "label",
+          "source",
+          "confidence"
+        ],
+        "title": "RegionDto",
+        "type": "object"
+      },
+      "ResultDto": {
+        "properties": {
+          "attributions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Attributions",
+            "type": "array"
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "track": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "photo",
+          "track",
+          "warnings",
+          "attributions"
+        ],
+        "title": "ResultDto",
+        "type": "object"
+      },
+      "SampleDto": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "truth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GeoPointDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "files"
+        ],
+        "title": "SampleDto",
+        "type": "object"
+      },
+      "SuggestionDto": {
+        "properties": {
+          "pixel": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Pixel",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "world": {
+            "$ref": "#/components/schemas/GeoPointDto"
+          }
+        },
+        "required": [
+          "pixel",
+          "world",
+          "score"
+        ],
+        "title": "SuggestionDto",
+        "type": "object"
+      },
+      "TilesetConfigDto": {
+        "properties": {
+          "googleApiKey": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Googleapikey"
+          },
+          "ionToken": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Iontoken"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "TilesetConfigDto",
+        "type": "object"
+      },
+      "TrackDto": {
+        "properties": {
+          "breaks": {
+            "description": "indices of samples that start a new take (an edited video); never interpolate across one",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Breaks",
+            "type": "array"
+          },
+          "durationS": {
+            "title": "Durations",
+            "type": "number"
+          },
+          "lengthM": {
+            "title": "Lengthm",
+            "type": "number"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/EstimateDto"
+            },
+            "title": "Samples",
+            "type": "array"
+          }
+        },
+        "required": [
+          "samples",
+          "breaks",
+          "durationS",
+          "lengthM"
+        ],
+        "title": "TrackDto",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Drone Locator API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/config": {
+      "get": {
+        "operationId": "config_api_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Config"
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Api Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/api/jobs": {
+      "post": {
+        "operationId": "create_upload_job_api_jobs_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_upload_job_api_jobs_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Upload Job"
+      }
+    },
+    "/api/jobs/link": {
+      "post": {
+        "operationId": "create_link_job_api_jobs_link_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLinkJobDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Link Job"
+      }
+    },
+    "/api/jobs/{job_id}": {
+      "get": {
+        "operationId": "get_job_api_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job"
+      }
+    },
+    "/api/jobs/{job_id}/artifacts/{name}": {
+      "get": {
+        "operationId": "artifact_api_jobs__job_id__artifacts__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Artifact"
+      }
+    },
+    "/api/jobs/{job_id}/cancel": {
+      "post": {
+        "operationId": "cancel_job_api_jobs__job_id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Job"
+      }
+    },
+    "/api/jobs/{job_id}/events": {
+      "get": {
+        "operationId": "job_events_api_jobs__job_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Events"
+      }
+    },
+    "/api/jobs/{job_id}/input": {
+      "post": {
+        "operationId": "submit_input_api_jobs__job_id__input_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "discriminator": {
+                  "mapping": {
+                    "clip": "#/components/schemas/ClipAnswerDto",
+                    "point_pairs": "#/components/schemas/PointPairsAnswerDto",
+                    "region": "#/components/schemas/RegionAnswerDto"
+                  },
+                  "propertyName": "kind"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ClipAnswerDto"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RegionAnswerDto"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PointPairsAnswerDto"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Input"
+      }
+    },
+    "/api/media/{media_id}": {
+      "get": {
+        "operationId": "media_api_media__media_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_id",
+            "required": true,
+            "schema": {
+              "title": "Media Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Media"
+      }
+    },
+    "/api/places": {
+      "get": {
+        "operationId": "search_places_api_places_get",
+        "parameters": [
+          {
+            "description": "A place name: a city, a landmark, an address",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "description": "A place name: a city, a landmark, an address",
+              "maxLength": 200,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceDto"
+                  },
+                  "title": "Response Search Places Api Places Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Places"
+      }
+    }
+  }
+}

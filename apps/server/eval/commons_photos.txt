@@ -1,0 +1,31 @@
+# Openly licensed DJI photos on Wikimedia Commons used by the real-photo evaluation
+# (scripts/fetch_eval_photos.py). Chosen for oblique views of built-up places; GPS in EXIF.
+File:DJI 0123 - Kota Tua Jakarta.jpg
+File:DJI 0124 - Kota Tua Jakarta.jpg
+File:DJI 0127 - Kota Tua Jakarta.jpg
+File:Cité médiévale de Pérouges - vue par drone (avril 2021) - 1.JPG
+File:Cité médiévale de Pérouges - vue par drone (avril 2021) - 2.JPG
+File:Rovinj-drone-2022.jpg
+File:Atenska Warsaw 2022 aerial south.jpg
+File:Jane M. Byrne Interchange 4-1-22.jpg
+File:Tulsa skyline aerial, April 2023.jpg
+File:Malesicky park Prague 10 Malesice Aerial.jpg
+File:Wien - Donauinsel mit den Donaubrücken.JPG
+File:Postbahnhof Luckenwalder Straße, Station, U-Bahnhof Gleisdreieck, Berlin, Luftaufnahme-0022.jpg
+File:Deutsches Technikmuseum Berlin, Lokschuppen, Luftaufnahme-0077.jpg
+File:Bay Bridge 2022.jpg
+File:Lombard St., San Francisco, CA.jpg
+File:Saint Mary of the Assumption Church aerial view 1.jpg
+File:Hector building Warsaw 2025 aerial top.jpg
+File:Osiedle Emilia Warsaw 2022 aerial 2.jpg
+File:Aerial view of Birmensdorf.jpg
+File:Aerial Asprela (1).jpg
+File:Aerial Asprela (3).jpg
+File:Gdańsk, ul. Długi Targ 2.jpg
+File:Most Grunwaldzki Wroclaw 2024 aerial.jpg
+File:Sedesowce Wroclaw 2024 aerial.jpg
+File:Boston skyline aerial 2.jpg
+File:Alte Mensa 1.jpg
+File:Luftaufnahme Hörsaalzentrum.jpg
+File:Srebrna Góra Fortress aerial 1.jpg
+File:Srebrna Góra Fortress aerial 2.jpg

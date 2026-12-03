@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Runtime data (uploads, job db, caches, model weights)
+apps/server/var/
+var/
+*.sqlite3
+*.db
+
+# Large or downloaded data
+ops/eval/data/
+ops/eval/out/
+spikes/out/
+spikes/data/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# regenerable demo files (make demo-media)
+demo-media/

@@ -1,0 +1,17 @@
+{
+  "Doc1:SampleTime": 0.0,
+  "Doc1:GPSLatitude": 47.073123,
+  "Doc1:GPSLongitude": 15.437541,
+  "Doc1:AbsoluteAltitude": 412.5,
+  "Doc1:RelativeAltitude": 50.3,
+  "Doc1:GimbalYaw": 12.5,
+  "Doc1:GimbalPitch": -30.0,
+  "Doc2:SampleTime": 0.5,
+  "Doc2:GPSLatitude": 47.07313,
+  "Doc2:GPSLongitude": 15.43755,
+  "Doc2:AbsoluteAltitude": 412.6,
+  "Doc2:RelativeAltitude": 50.4,
+  "Doc3:SampleTime": 1.0,
+  "Doc3:GPSLatitude": 0,
+  "Doc3:GPSLongitude": 0
+}

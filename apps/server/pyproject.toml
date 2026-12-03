@@ -1,0 +1,132 @@
+[project]
+name = "drone-locator-server"
+version = "0.1.0"
+description = "Locates the camera of aerial photos and videos against photorealistic 3D tiles."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  # web / runtime
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "python-multipart>=0.0.12",
+  "sse-starlette>=2.1",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "structlog>=24.4",
+  "httpx>=0.27",
+  # geometry / imaging
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "opencv-python-headless>=4.10,<5",
+  "pillow>=11.0",
+  "pyproj>=3.7",
+  # 3D tiles + rendering
+  "pygltflib>=1.16",
+  "DracoPy>=1.4",
+  "moderngl>=5.11",
+  # vision models
+  "torch>=2.5",
+  "kornia>=0.8",
+  # media
+  "av>=13.0",
+  # AI geolocation
+  "anthropic>=2.0",
+  # links (YouTube); needs a JS runtime such as deno for full support
+  "yt-dlp[default]>=2025.11.12",  # with yt-dlp-ejs, the YouTube challenge solver, at the version it expects
+  "imageio-ffmpeg>=0.5",  # a self-contained ffmpeg for yt-dlp; system builds break too easily
+]
+
+[project.optional-dependencies]
+sfm = ["pycolmap>=3.11"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.115",
+  "mypy>=1.13",
+  "ruff>=0.8",
+  "import-linter>=2.1",
+  "respx>=0.21",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/locator"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+# ---------------------------------------------------------------- quality gates
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PT", "C4", "PIE", "RET", "TID", "ARG"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # unicode arrows in docstrings are intentional
+  "E501",  # the formatter owns line length; long strings/comments are allowed
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG", "N802"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["locator"]
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["imageio_ffmpeg.*", "DracoPy.*", "pygltflib.*", "moderngl.*", "kornia.*", "av.*", "pycolmap.*", "yt_dlp.*", "cv2.*", "scipy.*", "pyproj.*", "sse_starlette.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+  "slow: heavier tests (rendering, model inference)",
+  "network: needs internet and API keys; never runs in CI",
+]
+
+[tool.coverage.run]
+source = ["locator"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+
+# ------------------------------------------------------------- layer contracts
+[tool.importlinter]
+root_package = "locator"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean architecture layers"
+type = "layers"
+layers = ["locator.root", "locator.i12e", "locator.app", "locator.domain", "locator.core"]
+
+[[tool.importlinter.contracts]]
+name = "Domain is framework-free"
+type = "forbidden"
+source_modules = ["locator.domain", "locator.core"]
+forbidden_modules = ["fastapi", "pydantic", "sqlite3", "httpx", "anthropic", "torch", "kornia", "moderngl", "cv2", "av"]
