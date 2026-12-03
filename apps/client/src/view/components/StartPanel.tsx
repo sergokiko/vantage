@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Building2,
   Crosshair,
   FileVideo,
   ImageUp,
@@ -182,6 +183,13 @@ export function StartPanel() {
           data-testid="file-input"
           onChange={(e) => accept(Array.from(e.target.files ?? []))}
         />
+        <p className="mt-3 flex gap-2 text-xs leading-relaxed text-ink-400" data-testid="coverage-note">
+          <Building2 className="mt-0.5 size-3.5 shrink-0 text-ink-300" aria-hidden />
+          <span>
+            Works best where the map shows 3D buildings. In places without them, or outside towns, finding the
+            camera is much harder unless the file has GPS.
+          </span>
+        </p>
 
         {(media || sidecar) && (
           <ul className="mt-3 space-y-1.5" aria-label="Selected files">

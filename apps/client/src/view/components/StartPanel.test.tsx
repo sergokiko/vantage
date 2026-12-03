@@ -19,6 +19,14 @@ const video = new File(['mp4'], 'DJI_0002.MP4', { type: 'video/mp4' });
 const LINK = 'https://youtu.be/k7Fd2pQx9Lm';
 
 describe('StartPanel', () => {
+  it('says up front where the camera is hard to find', () => {
+    renderWithFakes(<StartPanel />, { api: new FakeJobsApi() });
+    const note = screen.getByTestId('coverage-note');
+    expect(note).toHaveTextContent(/works best where the map shows 3D buildings/i);
+    expect(note).toHaveTextContent(/outside towns/);
+    expect(note).toHaveTextContent(/unless the file has GPS/);
+  });
+
   it('uploads a photo with the optional hint', async () => {
     const api = new FakeJobsApi();
     api.next = makeJob();
