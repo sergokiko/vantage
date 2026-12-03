@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useSession } from '@/app/session/useSession';
 import type { Job, Region } from '@/domain/model';
+import { pendingQuestion } from '@/domain/questions';
 import { takeNear } from '@/domain/track';
 
 import { useMap } from '../MapContext';
@@ -17,10 +18,7 @@ export function useMapSync(job: Job | null) {
 
   const photo = job?.result?.photo ?? null;
   const track = job?.result?.track ?? null;
-  const regions =
-    job?.status === 'awaiting_input' && job.pendingInput?.kind === 'choose_region'
-      ? job.pendingInput.candidates
-      : NO_REGIONS;
+  const regions = pendingQuestion(job, 'choose_region')?.candidates ?? NO_REGIONS;
 
   useEffect(() => {
     if (!ready) return;

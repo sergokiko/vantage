@@ -1,34 +1,14 @@
 import { Columns2, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useSession } from '@/app/session/useSession';
-import { fitDroneView, type Rect } from '@/domain/camera';
-import type { Estimate, Pose } from '@/domain/model';
+import type { Estimate } from '@/domain/model';
 
-import { useMap } from '../MapContext';
 import { Button } from '../ui/Button';
 import { Slider } from '../ui/Slider';
+import { usePhotoRect } from './usePhotoRect';
 
-/** Where the photo sits on screen so it lines up with the map camera at the same pose. */
-function usePhotoRect(pose: Pose): [React.RefObject<HTMLDivElement | null>, Rect | null] {
-  const ref = useRef<HTMLDivElement>(null);
-  const [rect, setRect] = useState<Rect | null>(null);
-  const { view } = useMap();
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const update = () => {
-      setRect(fitDroneView(el.clientWidth, el.clientHeight, pose).photoRect);
-      view.viewFromPose(pose); // the map's field of view depends on the window's aspect ratio too
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [pose, view]);
-  return [ref, rect];
-}
-
+/** Looking through the drone's camera: the photo laid over the 3D map, with opacity and swipe. */
 export function DroneViewOverlay({ estimate, photoUrl }: { estimate: Estimate; photoUrl: string }) {
   const opacity = useSession((s) => s.overlayOpacity);
   const setOpacity = useSession((s) => s.setOverlayOpacity);

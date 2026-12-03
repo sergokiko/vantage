@@ -8,23 +8,6 @@ import type { LinkJobInput, UploadJobInput } from '../port/JobsApi';
 
 export const jobKey = (id: string) => ['job', id] as const;
 
-/** Places matching what the user typed; nothing is asked for under 2 characters. */
-export function useSearchPlaces(query: string) {
-  const { api } = useDeps();
-  return useQuery({
-    queryKey: ['places', query],
-    queryFn: ({ signal }) => api.searchPlaces(query, signal),
-    enabled: query.length >= 2,
-    staleTime: 10 * 60_000,
-    retry: false,
-  });
-}
-
-export function useServerConfig() {
-  const { api } = useDeps();
-  return useQuery({ queryKey: ['config'], queryFn: () => api.getConfig(), staleTime: Infinity });
-}
-
 /** A job, kept live by the event stream; falls back to polling if the stream drops. */
 export function useJob(id: string | null) {
   const { api, events } = useDeps();
@@ -56,38 +39,31 @@ export function useJob(id: string | null) {
   return query;
 }
 
-export function useCreateUploadJob(onUploadProgress?: (fraction: number) => void) {
-  const { api } = useDeps();
+/** A call that answers with the job's new state, which then replaces the cached one. */
+function useJobMutation<Input>(call: (input: Input) => Promise<Job>) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: UploadJobInput) => api.createUploadJob(input, onUploadProgress),
+    mutationFn: call,
     onSuccess: (job: Job) => client.setQueryData(jobKey(job.id), job),
   });
+}
+
+export function useCreateUploadJob(onUploadProgress?: (fraction: number) => void) {
+  const { api } = useDeps();
+  return useJobMutation((input: UploadJobInput) => api.createUploadJob(input, onUploadProgress));
 }
 
 export function useCreateLinkJob() {
   const { api } = useDeps();
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (input: LinkJobInput) => api.createLinkJob(input),
-    onSuccess: (job: Job) => client.setQueryData(jobKey(job.id), job),
-  });
+  return useJobMutation((input: LinkJobInput) => api.createLinkJob(input));
 }
 
 export function useSubmitInput(jobId: string) {
   const { api } = useDeps();
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (answer: InputAnswer) => api.submitInput(jobId, answer),
-    onSuccess: (job: Job) => client.setQueryData(jobKey(job.id), job),
-  });
+  return useJobMutation((answer: InputAnswer) => api.submitInput(jobId, answer));
 }
 
 export function useCancelJob(jobId: string) {
   const { api } = useDeps();
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: () => api.cancelJob(jobId),
-    onSuccess: (job: Job) => client.setQueryData(jobKey(job.id), job),
-  });
+  return useJobMutation(() => api.cancelJob(jobId));
 }

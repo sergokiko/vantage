@@ -1,37 +1,19 @@
-import { Check, Copy, Download, Eye, Navigation, ScanSearch, TriangleAlert } from 'lucide-react';
+import { Check, Copy, Eye, Navigation, ScanSearch, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 
-import { useMap } from '../MapContext';
 import { useSession } from '@/app/session/useSession';
 import { formatLat, formatLon, formatMeters } from '@/core/format';
-import { toCzml, toGeoJson, toKml } from '@/domain/exports';
+import type { Job, LocalizationResult } from '@/domain/model';
 import { takeNear } from '@/domain/track';
 import { haversineM } from '@/domain/vec';
-import type { Job, LocalizationResult } from '@/domain/model';
 
+import { useMap } from '../MapContext';
 import { Button } from '../ui/Button';
 import { Compass } from './Compass';
 import { ConfidenceBadge } from './ConfidenceBadge';
 import { DebugDialog } from './DebugDialog';
-
-function download(name: string, mime: string, body: string) {
-  const url = URL.createObjectURL(new Blob([body], { type: mime }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
-  return (
-    <div className="rounded-xl bg-white/4 px-3 py-2.5 ring-1 ring-white/6">
-      <div className="text-[11px] font-medium tracking-wide text-ink-400 uppercase">{label}</div>
-      <div className="tnum mt-0.5 text-[15px] font-semibold">{value}</div>
-      {sub && <div className="tnum text-xs text-ink-400">{sub}</div>}
-    </div>
-  );
-}
+import { ExportMenu } from './ExportMenu';
+import { Stat } from './Stat';
 
 export function ResultCard({ job, result }: { job: Job; result: LocalizationResult }) {
   const { view } = useMap();
@@ -165,17 +147,7 @@ export function ResultCard({ job, result }: { job: Job; result: LocalizationResu
             Why this pose?
           </Button>
         )}
-        <ExportMenu
-          onPick={(fmt) => {
-            if (fmt === 'kml')
-              download(`${base}.kml`, 'application/vnd.google-earth.kml+xml', toKml(result, base));
-            if (fmt === 'geojson')
-              download(`${base}.geojson`, 'application/geo+json', JSON.stringify(toGeoJson(result), null, 2));
-            if (fmt === 'czml' && result.track)
-              download(`${base}.czml`, 'application/json', JSON.stringify(toCzml(result.track), null, 2));
-          }}
-          hasTrack={!!result.track}
-        />
+        <ExportMenu result={result} name={base} />
       </div>
       {result.attributions.length > 0 && (
         <p className="text-[11px] text-ink-500">3D data: {result.attributions.join('; ')}</p>
@@ -187,45 +159,5 @@ export function ResultCard({ job, result }: { job: Job; result: LocalizationResu
         quality={estimate.quality}
       />
     </section>
-  );
-}
-
-function ExportMenu({
-  onPick,
-  hasTrack,
-}: {
-  onPick: (fmt: 'kml' | 'geojson' | 'czml') => void;
-  hasTrack: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="relative">
-      <Button
-        size="sm"
-        className="w-full"
-        icon={<Download className="size-3.5" />}
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-      >
-        Export
-      </Button>
-      {open && (
-        <div className="absolute right-0 bottom-10 z-20 w-40 overflow-hidden rounded-xl bg-ink-700 py-1 shadow-xl ring-1 ring-white/10">
-          {(['kml', 'geojson', ...(hasTrack ? (['czml'] as const) : [])] as const).map((f) => (
-            <button
-              key={f}
-              type="button"
-              className="block w-full px-3 py-1.5 text-left text-[13px] hover:bg-white/8"
-              onClick={() => {
-                onPick(f);
-                setOpen(false);
-              }}
-            >
-              {f === 'kml' ? 'KML (Google Earth)' : f === 'geojson' ? 'GeoJSON' : 'CZML (Cesium)'}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
   );
 }

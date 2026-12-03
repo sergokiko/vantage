@@ -15,6 +15,7 @@ import { useCancelJob } from '@/app/jobs/queries';
 import { useSession } from '@/app/session/useSession';
 import { progressOf } from '@/domain/cascade';
 import { isTerminal, type Job } from '@/domain/model';
+import { pendingQuestion } from '@/domain/questions';
 
 import { Button } from '../ui/Button';
 import { CascadeTimeline } from './CascadeTimeline';
@@ -43,11 +44,9 @@ export function JobPanel({ job }: { job: Job }) {
   const setDroneView = useSession((s) => s.setDroneView);
   const setCollapsed = useSession((s) => s.setPanelCollapsed);
   const narrow = useNarrowScreen();
+  const regionQuestion = pendingQuestion(job, 'choose_region');
   // A folded panel comes back when it holds something to see or answer: the result, an error, a pin.
-  const needsPanel =
-    job.status === 'done' ||
-    job.status === 'failed' ||
-    (job.status === 'awaiting_input' && job.pendingInput?.kind === 'choose_region');
+  const needsPanel = job.status === 'done' || job.status === 'failed' || regionQuestion !== null;
   useEffect(() => {
     if (needsPanel) setCollapsed(false);
   }, [needsPanel, setCollapsed]);
@@ -124,15 +123,13 @@ export function JobPanel({ job }: { job: Job }) {
 
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {job.status === 'done' && job.result && <ResultCard job={job} result={job.result} />}
-        {job.status === 'awaiting_input' && job.pendingInput?.kind === 'choose_region' && (
-          <RegionPrompt job={job} request={job.pendingInput} />
-        )}
-        {job.status === 'awaiting_input' && job.pendingInput?.kind === 'choose_clip' && (
+        {regionQuestion && <RegionPrompt job={job} request={regionQuestion} />}
+        {pendingQuestion(job, 'choose_clip') && (
           <div className="rounded-xl bg-warn-400/10 p-3 text-[13px] text-warn-400 ring-1 ring-warn-400/25">
             Choose the flight to locate in the panel on the right.
           </div>
         )}
-        {job.status === 'awaiting_input' && job.pendingInput?.kind === 'pair_points' && (
+        {pendingQuestion(job, 'pair_points') && (
           <div className="rounded-xl bg-warn-400/10 p-3 text-[13px] text-warn-400 ring-1 ring-warn-400/25">
             Automatic matching wasn't sure. Pair a few points in the workspace on the right.
           </div>

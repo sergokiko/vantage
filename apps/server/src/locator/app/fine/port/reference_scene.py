@@ -11,7 +11,7 @@ from typing import Protocol
 import numpy as np
 from numpy.typing import NDArray
 
-from locator.core.runtime import Progress
+from locator.core.progress import Progress
 from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.pose import CameraPose
 from locator.domain.geo.frames import EnuFrame, Geodetic

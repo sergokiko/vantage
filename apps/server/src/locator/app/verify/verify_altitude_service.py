@@ -21,7 +21,7 @@ from locator.app.fine.terrain import terrain_height
 from locator.app.metadata.altitude import resolve_altitude
 from locator.app.metadata.port.geoid import GeoidModel
 from locator.core.errors import AppError
-from locator.core.runtime import Progress
+from locator.core.progress import Progress
 from locator.domain.camera.pose import CameraPose
 from locator.domain.geo.frames import Geodetic, haversine_m
 from locator.domain.localization.result import AltitudeReport, FlightTrack, PoseEstimate, Provenance

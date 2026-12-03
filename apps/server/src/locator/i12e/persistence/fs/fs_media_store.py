@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 from locator.app.jobs.errors import UploadTooLargeError
 from locator.app.jobs.port.media_store import StoredMedia
 from locator.core.errors import InvalidInputError
-from locator.core.runtime import new_id
+from locator.core.ids import new_id
 
 _SAFE = re.compile(r"[^A-Za-z0-9._-]+")
 _ARTIFACT = re.compile(r"^[a-z0-9_-]{1,40}$")

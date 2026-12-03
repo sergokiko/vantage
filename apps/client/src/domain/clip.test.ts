@@ -7,7 +7,9 @@ import {
   fractionOf,
   fromClip,
   isTake,
+  isWholeVideo,
   moveHandle,
+  spanSummary,
   takeAt,
   timeAt,
   toClip,
@@ -103,5 +105,19 @@ describe("the flight player's window", () => {
       [85, 100],
       [120, 125],
     ]);
+  });
+});
+
+describe("the trimmer's summary", () => {
+  it('counts handles within 0.05 s of both ends as the whole video', () => {
+    expect(isWholeVideo({ start: 0.04, end: 29.96 }, 30)).toBe(true);
+    expect(isWholeVideo({ start: 1, end: 30 }, 30)).toBe(false);
+    expect(isWholeVideo({ start: 0, end: 29 }, 30)).toBe(false);
+  });
+
+  it('says whether the whole video or one part will be located', () => {
+    expect(spanSummary(null, null)).toBe('Loading the video…');
+    expect(spanSummary({ start: 0, end: 30 }, 30)).toBe('The whole video (0:30) will be located.');
+    expect(spanSummary({ start: 6, end: 20 }, 30)).toBe('Locating 0:06–0:20, 14 s of 0:30.');
   });
 });

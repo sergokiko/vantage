@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
-from locator.i12e.matching.kornia.kornia_matchers import LightGlueMatcher
+from locator.i12e.matching.kornia.lightglue_matcher import LightGlueMatcher
 
 pytestmark = pytest.mark.slow
 

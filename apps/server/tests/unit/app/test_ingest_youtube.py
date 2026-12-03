@@ -6,7 +6,7 @@ import pytest
 
 from locator.app.ingest.ingest_youtube_service import IngestYoutubeService, text_clues
 from locator.app.ingest.port.video_downloader import DownloadedVideo
-from locator.core.runtime import CancelledError, CancelToken
+from locator.core.cancellation import CancelledError, CancelToken
 from locator.domain.media.capture import MediaKind
 from tests.fakes import FakeMediaStore
 

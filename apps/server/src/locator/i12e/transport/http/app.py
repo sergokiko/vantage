@@ -17,8 +17,11 @@ from fastapi.staticfiles import StaticFiles
 from sse_starlette.sse import EventSourceResponse
 
 from locator.app.coarse.search_places_service import SearchPlacesService
-from locator.app.jobs.job_services import CancelJobService, CreateJobService, GetJobService, SubmitInputService
+from locator.app.jobs.cancel_job_service import CancelJobService
+from locator.app.jobs.create_job_service import CreateJobService
+from locator.app.jobs.get_job_service import GetJobService
 from locator.app.jobs.port.media_store import MediaStore, StoredMedia
+from locator.app.jobs.submit_input_service import SubmitInputService
 from locator.core.errors import AppError, ConflictError, InvalidInputError, NotFoundError
 from locator.domain.job.job import JobOptions
 from locator.domain.media.clip import Clip

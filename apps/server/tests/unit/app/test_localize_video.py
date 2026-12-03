@@ -15,8 +15,8 @@ from locator.app.coarse.estimate_region_service import RegionEstimate
 from locator.app.fine.localize_image_service import FineOutcome
 from locator.app.video.localize_video_service import AnchorNeedsPairs, LocalizeVideoService, VideoOutcome
 from locator.app.video.port.frame_extractor import Extraction, Thumbnail, VideoFrame, VideoInfo
+from locator.core.cancellation import CancelToken
 from locator.core.errors import AppError
-from locator.core.runtime import CancelToken
 from locator.domain.camera.conventions import HeadingPitchRoll
 from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.pose import CameraPose

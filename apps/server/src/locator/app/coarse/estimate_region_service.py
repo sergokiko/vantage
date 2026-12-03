@@ -22,7 +22,7 @@ from numpy.typing import NDArray
 from locator.app.coarse.port.geo_guesser import GeoGuess, GeoGuesser
 from locator.app.coarse.port.geocoder import Geocoder, Place
 from locator.core.errors import AppError
-from locator.core.runtime import NullProgress, Progress
+from locator.core.progress import NullProgress, Progress
 from locator.domain.geo.frames import Geodetic, haversine_m
 from locator.domain.localization.region import Region, RegionSource
 from locator.domain.localization.view_hints import ViewHints

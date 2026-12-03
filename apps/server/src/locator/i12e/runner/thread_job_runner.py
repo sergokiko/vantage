@@ -3,7 +3,6 @@
 ``ThreadJobRunner``: a small worker pool in-process. Localization is CPU/GPU-bound and
 memory-hungry, so concurrency is deliberately low; scaling out means swapping this
 adapter for a queue (Redis/arq, Celery) with GPU workers - the app layer is unchanged.
-``InlineJobRunner``: runs synchronously, for tests.
 """
 
 from __future__ import annotations
@@ -13,11 +12,11 @@ import logging
 import threading
 from collections.abc import Callable
 
-from locator.core.runtime import CancelToken
+from locator.core.cancellation import CancelToken
 
 log = logging.getLogger(__name__)
 
-Work = Callable[[str, CancelToken], None]
+Work = Callable[[str, CancelToken], None]  # called with a job id and the token that cancels that job
 
 
 class ThreadJobRunner:
@@ -56,17 +55,3 @@ class ThreadJobRunner:
             for token in self._tokens.values():
                 token.cancel()
         self._pool.shutdown(wait=True, cancel_futures=True)
-
-
-class InlineJobRunner:
-    def __init__(self, work: Work | None = None) -> None:
-        self.work = work
-        self.submitted: list[str] = []
-
-    def submit(self, job_id: str) -> None:
-        self.submitted.append(job_id)
-        if self.work is not None:
-            self.work(job_id, CancelToken())
-
-    def cancel(self, job_id: str) -> bool:  # noqa: ARG002 - nothing runs in the background
-        return False

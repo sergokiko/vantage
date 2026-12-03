@@ -7,7 +7,8 @@ from dataclasses import dataclass
 
 from locator.app.ingest.port.video_downloader import VideoDownloader
 from locator.app.jobs.port.media_store import MediaStore
-from locator.core.runtime import CancelToken, Progress
+from locator.core.cancellation import CancelToken
+from locator.core.progress import Progress
 from locator.domain.job.job import MediaRef
 from locator.domain.media.capture import MediaKind
 

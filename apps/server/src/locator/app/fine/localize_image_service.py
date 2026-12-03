@@ -43,7 +43,8 @@ from locator.app.fine.port.feature_matcher import FeatureMatcher, Matches
 from locator.app.fine.port.reference_scene import ReferenceScene, RenderedView, SceneView
 from locator.app.fine.pose_solver import PnpSolution, solve_pnp
 from locator.app.fine.relief import is_flat, relief_m
-from locator.core.runtime import CancelToken, NullProgress, Progress
+from locator.core.cancellation import CancelToken
+from locator.core.progress import NullProgress, Progress
 from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.pose import CameraPose
 from locator.domain.geo.frames import Geodetic, haversine_m

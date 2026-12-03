@@ -24,10 +24,10 @@ from locator.domain.geo.frames import Geodetic
 from locator.domain.localization.confidence import ConfidencePolicy
 from locator.domain.localization.region import Region, RegionSource
 from locator.domain.localization.view_hints import ViewHints
-from locator.i12e.matching.kornia.kornia_matchers import LightGlueMatcher
+from locator.i12e.matching.kornia.lightglue_matcher import LightGlueMatcher
+from locator.i12e.tiles.local_tileset_source import LocalTilesetSource
 from locator.i12e.tiles.synthetic.synthetic_city import SyntheticCityConfig, write_synthetic_tileset
 from locator.i12e.tiles.tiles_reference_scene import TilesReferenceScene
-from locator.i12e.tiles.tileset_source import LocalTilesetSource
 from locator.i12e.tiles.tileset_traverser import LodPolicy
 
 pytestmark = pytest.mark.slow

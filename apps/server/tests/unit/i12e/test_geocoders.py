@@ -16,13 +16,11 @@ import pytest
 from locator.app.coarse.port.geocoder import Place
 from locator.core.errors import AppError
 from locator.domain.geo.frames import Geodetic
-from locator.i12e.geocode.geocoders import (
-    FallbackGeocoder,
-    GeocodingError,
-    GoogleGeocoder,
-    IonGeocoder,
-    NominatimGeocoder,
-)
+from locator.i12e.geocode.errors import GeocodingError
+from locator.i12e.geocode.fallback_geocoder import FallbackGeocoder
+from locator.i12e.geocode.google_geocoder import GoogleGeocoder
+from locator.i12e.geocode.ion_geocoder import IonGeocoder
+from locator.i12e.geocode.nominatim_geocoder import NominatimGeocoder
 
 
 def _client(body: Any, status: int = 200) -> httpx.Client:

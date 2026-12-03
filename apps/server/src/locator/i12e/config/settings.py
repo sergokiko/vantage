@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     data_dir: Path = Path("var")
     max_upload_mb: int = 1024
     media_ttl_hours: int = 24
-    device: str = "cpu"  # torch MPS aborts on macOS 14 for LightGlue ops; see kornia_matchers.py
+    device: str = "cpu"  # torch MPS aborts on macOS 14 for LightGlue ops; see torch_device.py
     workers: int = 1
     youtube_enabled: bool = True
     # A link's video is downloaded whole up to this length (the user then picks one flight in it);

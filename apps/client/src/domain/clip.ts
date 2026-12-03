@@ -57,9 +57,24 @@ export function formatClock(t: number, precise = false): string {
   return `${minutes}:${shown}`;
 }
 
+/** A handle this close to either end of the video counts as being at the end. */
+const AT_END_S = 0.05;
+
+export function isWholeVideo(span: Span, duration: number): boolean {
+  return span.start <= AT_END_S && span.end >= duration - AT_END_S;
+}
+
+/** The trimmer's one-line summary of the part that will be located. */
+export function spanSummary(span: Span | null, duration: number | null): string {
+  if (!span || !duration) return 'Loading the video…';
+  return isWholeVideo(span, duration)
+    ? `The whole video (${formatClock(duration)}) will be located.`
+    : `Locating ${formatClock(span.start)}–${formatClock(span.end)}, ${(span.end - span.start).toFixed(0)} s of ${formatClock(duration)}.`;
+}
+
 /** The part as the server takes it: a handle at the very end means "to the end". */
 export function toClip(span: Span, duration: number): Clip {
-  return { startS: round(span.start), endS: span.end >= duration - 0.05 ? null : round(span.end) };
+  return { startS: round(span.start), endS: span.end >= duration - AT_END_S ? null : round(span.end) };
 }
 
 /** A part the server suggested (or chose), on a video this long; the whole video if none. */

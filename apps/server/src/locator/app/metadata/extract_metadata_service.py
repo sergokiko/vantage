@@ -11,7 +11,7 @@ from locator.app.metadata.altitude import relative_only, resolve_altitude
 from locator.app.metadata.port.geoid import GeoidModel
 from locator.app.metadata.port.metadata_reader import MetadataReader
 from locator.app.metadata.port.telemetry_reader import TelemetryReader
-from locator.core.runtime import NullProgress, Progress
+from locator.core.progress import NullProgress, Progress
 from locator.domain.camera.conventions import HeadingPitchRoll
 from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.lens_priors import intrinsics_from_tags

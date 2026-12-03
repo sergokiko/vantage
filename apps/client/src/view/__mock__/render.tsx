@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import type { ReactElement } from 'react';
 
 import { FakeJobEvents, FakeJobsApi, FakeMapView } from '@/app/__mock__/fakes';
-import { Providers } from '@/root/AppRoot';
+import { Providers } from '@/root/Providers';
 
 import { MapContext } from '../MapContext';
 import { TooltipProvider } from '../ui/Tooltip';

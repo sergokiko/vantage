@@ -12,7 +12,10 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from locator.app.jobs.job_services import CancelJobService, CreateJobService, GetJobService, SubmitInputService
+from locator.app.jobs.cancel_job_service import CancelJobService
+from locator.app.jobs.create_job_service import CreateJobService
+from locator.app.jobs.get_job_service import GetJobService
+from locator.app.jobs.submit_input_service import SubmitInputService
 from locator.i12e.events.memory_broker import MemoryJobBroker
 from locator.i12e.transport.http import mappers
 from locator.i12e.transport.http.app import HttpDeps, create_http_app

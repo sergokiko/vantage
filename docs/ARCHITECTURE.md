@@ -11,7 +11,7 @@ flowchart TB
     root_s --> app_s
     i12e_s --> app_s[app<br/>use-case services + ports]
     app_s --> domain_s[domain<br/>entities, value objects, maths]
-    domain_s --> core_s[core<br/>errors, clock, ids, cancellation]
+    domain_s --> core_s[core<br/>errors, clock, ids, progress, cancellation]
   end
   subgraph client [apps/client · TypeScript]
     direction TB
@@ -27,13 +27,17 @@ flowchart TB
 - **Server:** `import-linter` forbids imports that go outward, and keeps frameworks (FastAPI,
   pydantic, torch, OpenGL, OpenCV...) out of `domain`/`core`. Both run in `make check` and in CI.
 - **Client:** `eslint-plugin-boundaries` does the same.
+- **One thing per file.** A server module holds one service or one adapter (each geocoder, matcher,
+  runner and tile source has its own file); a client file holds one component or one hook. The only
+  pairs kept together are a context with the hook that reads it, and the query hooks for one kind of
+  server data.
 
 ## Server
 
 | layer | what lives there | examples |
 |---|---|---|
 | `domain` | pure, framework-free model and maths | `geo/frames` (WGS84 ↔ ECEF ↔ ENU), `camera/pose` (the one canonical pose: ECEF position + camera→ECEF rotation, OpenCV axes), `camera/conventions` (DJI gimbal, Cesium heading/pitch/roll, OpenGL), `job/job` (the job state machine), `localization/confidence` |
-| `app` | use cases; each feature owns its ports (one `Protocol` per file) | `cascade/run_cascade_service`, `metadata/extract_metadata_service`, `coarse/estimate_region_service`, `fine/localize_image_service`, `manual/solve_from_pairs_service`, `video/localize_video_service`, `verify/verify_altitude_service`, `jobs/job_services` |
+| `app` | use cases; each feature owns its ports (one `Protocol` per file) | `cascade/run_cascade_service`, `metadata/extract_metadata_service`, `coarse/estimate_region_service`, `fine/localize_image_service`, `manual/solve_from_pairs_service`, `video/localize_video_service`, `verify/verify_altitude_service`, `jobs/create_job_service` |
 | `i12e` | adapters named after their technology | `metadata/exiftool`, `telemetry/srt`, `geoid/pyproj`, `tiles/` (3D Tiles client, GLB decoder, synthetic city), `render/moderngl`, `matching/kornia`, `geoguess/anthropic`, `geocode`, `video/pyav`, `youtube/ytdlp`, `persistence/sqlite` + `fs`, `events/memory_broker`, `runner`, `transport/http` |
 | `root` | the only place that knows concrete classes; settings choose adapters | `container.py` (Google tiles vs. Cesium ion vs. URL vs. the synthetic demo city) |
 
@@ -120,7 +124,7 @@ entity (CZML) per take.
 | `app` | ports (`JobsApi`, `JobEvents`, `MapView`), TanStack Query hooks (server state, kept live by SSE with a polling fallback), the Zustand session store (UI state: drone view, pairing, playback) |
 | `i12e` | `HttpJobsApi` (openapi-fetch; XHR for upload progress), `SseJobEvents` (zod-validated stream), `CesiumMapView` (lazy-loaded; render-on-demand) |
 | `view` | components; they only talk to ports through hooks |
-| `root` | `AppRoot`: picks the adapters |
+| `root` | `AppRoot`: picks the adapters; `Providers`: the contexts every screen needs (tests reuse it with fakes) |
 
 - **Map orientation.** Cesium is driven with ECEF direction/up vectors from the server, never with
   re-derived Euler angles. So there is exactly one orientation convention in the system, and it is

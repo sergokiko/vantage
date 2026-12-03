@@ -7,9 +7,9 @@ from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.pose import CameraPose
 from locator.domain.geo.frames import EnuFrame, Geodetic
 from locator.i12e.tiles.glb_decoder import decode_glb
+from locator.i12e.tiles.local_tileset_source import LocalTilesetSource
 from locator.i12e.tiles.synthetic.synthetic_city import SyntheticCityConfig, write_synthetic_tileset
 from locator.i12e.tiles.tiles_reference_scene import TilesReferenceScene
-from locator.i12e.tiles.tileset_source import LocalTilesetSource
 from locator.i12e.tiles.tileset_traverser import LodPolicy, TilesetTraverser
 
 pytestmark = pytest.mark.slow

@@ -1,7 +1,7 @@
 import { Landmark, MapPin, Search } from 'lucide-react';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 
-import { useSearchPlaces } from '@/app/jobs/queries';
+import { useSearchPlaces } from '@/app/places/queries';
 import type { Place } from '@/domain/model';
 
 import { Spinner } from '../ui/Spinner';

@@ -1,7 +1,8 @@
 import { Crosshair, MapPin } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
-import { useServerConfig, useSubmitInput } from '@/app/jobs/queries';
+import { useServerConfig } from '@/app/config/queries';
+import { useSubmitInput } from '@/app/jobs/queries';
 import type { ChooseRegionRequest, GeoPoint, Job, Place, Region } from '@/domain/model';
 
 import { useMap } from '../MapContext';

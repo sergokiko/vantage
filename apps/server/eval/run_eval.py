@@ -43,13 +43,13 @@ from locator.domain.localization.region import Region, RegionSource
 from locator.domain.media.capture import MediaKind
 from locator.i12e.config.settings import Settings
 from locator.i12e.geoid.pyproj.pyproj_geoid import PyprojGeoid
-from locator.i12e.matching.kornia.kornia_matchers import LightGlueMatcher
+from locator.i12e.matching.kornia.lightglue_matcher import LightGlueMatcher
 from locator.i12e.metadata.exiftool.exiftool_metadata_reader import ExifToolMetadataReader
 from locator.i12e.persistence.fs.fs_media_store import FsMediaStore
 from locator.i12e.telemetry.srt.dji_srt_reader import DjiSrtReader
+from locator.i12e.tiles.local_tileset_source import LocalTilesetSource
 from locator.i12e.tiles.synthetic.demo_media import write_eval_photos
 from locator.i12e.tiles.tiles_reference_scene import TilesReferenceScene
-from locator.i12e.tiles.tileset_source import LocalTilesetSource
 from locator.root.container import GEOID_DIR, build_reference_scene, geo_guesser_from, geocoder_from
 
 PHOTO_EXT = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}

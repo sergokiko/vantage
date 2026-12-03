@@ -24,33 +24,35 @@ from locator.app.coarse.search_places_service import SearchPlacesService
 from locator.app.fine.localize_image_service import LocalizeImageService
 from locator.app.fine.port.reference_scene import ReferenceScene
 from locator.app.ingest.ingest_youtube_service import IngestYoutubeService
-from locator.app.jobs.job_services import CancelJobService, CreateJobService, GetJobService, SubmitInputService
+from locator.app.jobs.cancel_job_service import CancelJobService
+from locator.app.jobs.create_job_service import CreateJobService
+from locator.app.jobs.get_job_service import GetJobService
+from locator.app.jobs.submit_input_service import SubmitInputService
 from locator.app.manual.solve_from_pairs_service import SolveFromPairsService
 from locator.app.metadata.extract_metadata_service import ExtractMetadataService
 from locator.app.verify.verify_altitude_service import VerifyAltitudeService
 from locator.app.video.localize_video_service import LocalizeVideoService
-from locator.core.runtime import SystemClock
+from locator.core.clock import SystemClock
 from locator.domain.localization.confidence import ConfidencePolicy
 from locator.i12e.config.settings import Settings
 from locator.i12e.events.memory_broker import MemoryJobBroker
-from locator.i12e.geocode.geocoders import FallbackGeocoder, GoogleGeocoder, IonGeocoder, NominatimGeocoder
+from locator.i12e.geocode.fallback_geocoder import FallbackGeocoder
+from locator.i12e.geocode.google_geocoder import GoogleGeocoder
+from locator.i12e.geocode.ion_geocoder import IonGeocoder
+from locator.i12e.geocode.nominatim_geocoder import NominatimGeocoder
 from locator.i12e.geoid.pyproj.pyproj_geoid import PyprojGeoid
 from locator.i12e.matching.lazy import LazyMatcher
 from locator.i12e.metadata.exiftool.exiftool_metadata_reader import ExifToolMetadataReader
 from locator.i12e.persistence.fs.fs_media_store import FsMediaStore
 from locator.i12e.persistence.sqlite.sqlite_job_store import SqliteJobStore
-from locator.i12e.runner.job_runners import ThreadJobRunner
+from locator.i12e.runner.thread_job_runner import ThreadJobRunner
 from locator.i12e.telemetry.srt.dji_srt_reader import DjiSrtReader
+from locator.i12e.tiles.http_tileset_source import HttpTilesetSource, google_source, ion_source
+from locator.i12e.tiles.local_tileset_source import LocalTilesetSource
+from locator.i12e.tiles.shared_session import SharedSession
 from locator.i12e.tiles.synthetic.demo_media import write_demo_media
 from locator.i12e.tiles.tiles_reference_scene import TilesReferenceScene
-from locator.i12e.tiles.tileset_source import (
-    HttpTilesetSource,
-    LocalTilesetSource,
-    SharedSession,
-    TilesetSource,
-    google_source,
-    ion_source,
-)
+from locator.i12e.tiles.tileset_source import TilesetSource
 from locator.i12e.transport.http import mappers
 from locator.i12e.transport.http import schemas as s
 from locator.i12e.transport.http.app import HttpDeps, create_http_app
@@ -159,12 +161,12 @@ def build_container(settings: Settings, *, client_dist: Path | None = None) -> C
     scene, tileset_cfg, demo_dir = build_reference_scene(settings, data_dir)
 
     def sparse() -> object:
-        from locator.i12e.matching.kornia.kornia_matchers import LightGlueMatcher
+        from locator.i12e.matching.kornia.lightglue_matcher import LightGlueMatcher
 
         return LightGlueMatcher("aliked", device=settings.device)
 
     def dense() -> object:
-        from locator.i12e.matching.kornia.kornia_matchers import LoftrMatcher
+        from locator.i12e.matching.kornia.loftr_matcher import LoftrMatcher
 
         return LoftrMatcher(device=settings.device)
 

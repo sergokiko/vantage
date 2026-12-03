@@ -18,7 +18,7 @@ from locator.app.metadata.extract_metadata_service import ExtractMetadataService
 from locator.app.verify.verify_altitude_service import VerifyAltitudeService
 from locator.app.video.localize_video_service import AnchorNeedsPairs, VideoOutcome
 from locator.app.video.port.frame_extractor import Extraction, Thumbnail, VideoFrame, VideoInfo
-from locator.core.runtime import CancelToken
+from locator.core.cancellation import CancelToken
 from locator.domain.camera.conventions import HeadingPitchRoll
 from locator.domain.camera.intrinsics import Intrinsics
 from locator.domain.camera.pose import CameraPose

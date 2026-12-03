@@ -9,14 +9,15 @@ import numpy as np
 import pytest
 
 from locator.domain.geo.frames import geodetic_to_ecef
-from locator.i12e.tiles import tileset_source
-from locator.i12e.tiles.tileset_source import HttpTilesetSource, TilesetAccessError
+from locator.i12e.tiles import http_tileset_source, shared_session
+from locator.i12e.tiles.http_tileset_source import HttpTilesetSource
+from locator.i12e.tiles.tileset_source import TilesetAccessError
 from locator.i12e.tiles.tileset_traverser import LodPolicy, TilesetTraverser
 
 
 @pytest.fixture(autouse=True)
 def _no_waiting(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(tileset_source, "RETRY_PAUSES_S", (0.0, 0.0))
+    monkeypatch.setattr(http_tileset_source, "RETRY_PAUSES_S", (0.0, 0.0))
 
 
 def _source(statuses: list[int]) -> tuple[HttpTilesetSource, list[str]]:
@@ -116,7 +117,7 @@ def test_scenes_share_one_provider_session_until_it_ages() -> None:
         made.append(CountingSource())
         return made[-1]
 
-    shared = tileset_source.SharedSession(factory, ttl_s=60.0, clock=lambda: now[0])
+    shared = shared_session.SharedSession(factory, ttl_s=60.0, clock=lambda: now[0])
     first, second = shared(), shared()
     assert first is second
     for source in (first, second):

@@ -8,14 +8,14 @@ import {
   MapPin,
   Scissors,
   UploadCloud,
-  X,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 
-import { useCreateLinkJob, useCreateUploadJob, useServerConfig } from '@/app/jobs/queries';
+import { useServerConfig } from '@/app/config/queries';
+import { useCreateLinkJob, useCreateUploadJob } from '@/app/jobs/queries';
 import { useSession } from '@/app/session/useSession';
 import { formatBytes } from '@/core/format';
-import { formatClock, toClip } from '@/domain/clip';
+import { formatClock, isWholeVideo, toClip } from '@/domain/clip';
 import { splitFiles } from '@/domain/files';
 import type { Clip, GeoPoint, Sample } from '@/domain/model';
 import { youtubeVideoId } from '@/domain/youtube';
@@ -23,23 +23,11 @@ import { youtubeVideoId } from '@/domain/youtube';
 import { Button } from '../ui/Button';
 import { Spinner } from '../ui/Spinner';
 import { Switch } from '../ui/Switch';
+import { useNarrowScreen } from '../useNarrowScreen';
 import { Panel } from './Panel';
+import { RemoveButton } from './RemoveButton';
 import { SampleChips } from './SampleChips';
 import { VideoTrimmer } from './VideoTrimmer';
-import { useNarrowScreen } from '../useNarrowScreen';
-
-function RemoveButton({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      className="-mr-1 grid size-6 shrink-0 place-items-center rounded-md text-ink-400 hover:bg-white/10 hover:text-ink-50"
-    >
-      <X className="size-3.5" />
-    </button>
-  );
-}
 
 export function StartPanel() {
   const config = useServerConfig().data;
@@ -210,7 +198,7 @@ export function StartPanel() {
                 <Scissors className="size-4" />
                 <span data-testid="chosen-part">
                   {draft?.span && draft.duration
-                    ? draft.span.start <= 0.05 && draft.span.end >= draft.duration - 0.05
+                    ? isWholeVideo(draft.span, draft.duration)
                       ? `Whole video, ${formatClock(draft.duration)}`
                       : `Flight ${formatClock(draft.span.start)}–${formatClock(draft.span.end)} of ${formatClock(draft.duration)}`
                     : 'Choose the flight on the right'}
