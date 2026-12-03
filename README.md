@@ -37,7 +37,7 @@ flowchart LR
   F -- weak --> Q2[/ask: pair 4-6 points,<br/>pre-filled/]
   Q2 --> V
   F -- confident --> V
-  V --> R[pose + confidence<br/>+ "why this pose?"]
+  V --> R[pose + confidence<br/>+ “why this pose?”]
 ```
 
 1. **Metadata.** ExifTool reads GPS, DJI's `drone-dji` XMP (gimbal yaw, pitch and roll; absolute and
@@ -163,6 +163,19 @@ LOCATOR_DEMO=1 docker compose -f ops/docker/compose.yml up --build
 
 Then open http://localhost:8000.
 
+**Put it online** on an Ubuntu server with root SSH access (2 CPUs and 4 GB of memory are enough):
+
+```bash
+make deploy SERVER=root@SERVER_IP
+```
+
+The first run installs Docker, copies the keys from `apps/server/.env` and puts the app behind Caddy,
+which adds HTTPS and a password (saved on your machine in `ops/deploy/secrets/`, which git ignores).
+The address is `https://vantage.<ip-with-dashes>.sslip.io`, a free name for the server's IP, unless
+you pass `SITE=your.domain`. Later runs ship the current code and restart it
+([ops/deploy/deploy.sh](ops/deploy/deploy.sh)). YouTube refuses downloads from data-centre servers,
+so the online version takes uploads only; YouTube links work when you run it on your own machine.
+
 YouTube links use yt-dlp, and only links to one YouTube video are accepted (the server never fetches
 any other URL). A video up to 20 minutes is downloaded whole, at most 1080p, with its progress
 shown; a longer one is cut to its first 20 minutes. YouTube hides its video
@@ -183,6 +196,7 @@ apps/client     React 19 · TypeScript (strict) · CesiumJS · TanStack Query ·
 packages/api-contract   OpenAPI generated from the server → typed client (CI fails on drift)
 tests/e2e       Playwright against demo mode (real backend, production build, WebGL)
 ops/docker      single image: API + built client
+ops/deploy      the live server: Caddy (HTTPS, login) in front of that image
 docs            architecture, limitations, data sources & privacy, accuracy reports, ADRs
 ```
 

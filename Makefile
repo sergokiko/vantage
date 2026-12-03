@@ -2,7 +2,7 @@
 SERVER := apps/server
 UV := uv --directory $(SERVER)
 
-.PHONY: setup dev-demo dev-server dev-client check check-server check-client test-slow coverage e2e eval eval-photos eval-real contract demo-media docker
+.PHONY: setup dev-demo dev-server dev-client check check-server check-client test-slow coverage e2e eval eval-photos eval-real contract demo-media docker deploy
 
 setup:            ## install everything
 	$(UV) sync --no-build
@@ -59,3 +59,6 @@ demo-media:       ## synthetic demo photo/video/SRT with ground truth
 
 docker:
 	docker compose -f ops/docker/compose.yml up --build
+
+deploy:           ## put this working copy live with HTTPS and a login: make deploy SERVER=root@SERVER_IP
+	ops/deploy/deploy.sh $(SERVER)

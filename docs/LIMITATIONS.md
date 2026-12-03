@@ -16,8 +16,10 @@
   - a 5-minute YouTube montage of Vienna without telemetry: 4 of its 33 takes located and tracked,
     the video frames lying on the 3D tiles when riding along.
   - Not verified: other tile sources against real data, and long or night videos.
-- **Docker:** the image and compose file are written, but were not built on the development machine,
-  because its Docker daemon was not running.
+- **Docker:** the image runs the live site on a 2-CPU, 4 GB Hetzner server behind Caddy
+  ([ops/deploy](../ops/deploy/deploy.sh)). A headless server needed three fixes that CI could not show,
+  because its machines carry desktop and developer packages: Mesa's EGL driver, the OpenGL library
+  named by its runtime file name, and model weights stored where the app's user can read them.
 
 ## Where it works and where it won't
 
@@ -186,6 +188,10 @@ Without a usable starting area, matching against 3D data is hopeless: the planet
 - **Links are YouTube only.** The server fetches a link itself, so it accepts only a YouTube video's
   link (and hands yt-dlp only the canonical watch URL) rather than letting anyone make it request
   internal addresses. Videos on other sites, or direct `.mp4` links, have to be uploaded as files.
+- **YouTube refuses data-centre servers.** From the live server (Hetzner) YouTube answers "Sign in to
+  confirm you're not a bot". That is YouTube's bot protection, and this project does not try to get
+  around it, so the live site hides the link box (`LOCATOR_YOUTUBE_ENABLED=false`, set by
+  `ops/deploy/deploy.sh`) and offers uploads only. Links work when the app runs on a home connection.
 - **Long YouTube videos.** A video up to 20 minutes is downloaded whole (at most 1080p) and the user
   picks a flight anywhere in it. A longer one is cut to its first 20 minutes, so a flight later in it
   cannot be chosen (upload the file instead); that download is also slower and shows no progress,
@@ -202,6 +208,12 @@ Without a usable starting area, matching against 3D data is hopeless: the planet
     GPS pose against the 3D city: 10–15 s;
   - a photo that does not match: about 2 min, because every candidate viewpoint is tried before giving up;
   - a 5-minute edited YouTube video: ~8.5 min (2.7 min download, ~1 min per located take).
+  - on the live server (2 shared CPUs, 4 GB, no GPU, so OpenGL runs in software): a DJI photo's GPS
+    pose checked against the 3D city in about 70 s, using 1.1 GB of memory.
+- **Cesium ion's shared quota.** Google tiles through Cesium ion count against one per-minute quota
+  shared by every ion user. At busy moments Google answers part of the requests with HTTP 429: the
+  server retries them, but the browser map does not, so the city can show gaps until the page is
+  reloaded. A Google key of your own (`LOCATOR_TILESET__KIND=google`) has its own quota.
 - **Google's root-request quota.** Google limits "3D Tiles root requests per minute". One provider
   session is therefore shared by every scene a server opens for 30 minutes, instead of one per
   scene. Transient tile errors (HTTP 400/429/5xx, a few percent of requests at times) are retried.

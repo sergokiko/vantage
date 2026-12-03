@@ -26,6 +26,10 @@ from locator.domain.camera.intrinsics import Intrinsics
 
 T = TypeVar("T")
 
+# Headless Linux (EGL) loads the GLVND runtime libraries by soname: glcontext's defaults, libGL.so and
+# libEGL.so, are development symlinks that slim images and servers do not have.
+EGL_LIBRARIES = {"libgl": "libOpenGL.so.0", "libegl": "libEGL.so.1"}
+
 _VERTEX = """
 #version 410
 uniform mat4 u_mvp;
@@ -113,6 +117,8 @@ class GlSceneRenderer:
         backend = backend or os.environ.get("LOCATOR_GL_BACKEND") or None  # "egl" on headless Linux
         if backend:
             options: dict[str, Any] = {"backend": backend}
+            if backend == "egl":
+                options |= EGL_LIBRARIES
             return moderngl.create_context(standalone=True, **options)
         return moderngl.create_context(standalone=True)
 

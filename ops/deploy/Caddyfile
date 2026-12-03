@@ -1,0 +1,10 @@
+# The live site (see compose.yml): HTTPS for SITE_ADDRESS, then a login, then the app.
+{$SITE_ADDRESS} {
+	basic_auth {
+		{$LOGIN_USER} {$LOGIN_HASH}
+	}
+	# Compress the web app's files but not the API, so the live progress stream is never held back.
+	@site not path /api/*
+	encode @site zstd gzip
+	reverse_proxy app:8000
+}

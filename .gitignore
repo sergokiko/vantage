@@ -42,3 +42,6 @@ spikes/data/
 
 # regenerable demo files (make demo-media)
 demo-media/
+
+# Logins created by ops/deploy/deploy.sh
+ops/deploy/secrets/

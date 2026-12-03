@@ -1,0 +1,43 @@
+# The live site: the Vantage image behind Caddy, which adds HTTPS (Let's Encrypt) and a login.
+# Started on the server by ops/deploy/deploy.sh. The API keys and the login live only on the server,
+# in /opt/vantage/keys.env and /opt/vantage/site.env (SITE_ADDRESS, LOGIN_USER, LOGIN_HASH).
+name: vantage
+
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: ops/docker/Dockerfile
+    restart: unless-stopped
+    env_file: /opt/vantage/keys.env
+    environment:
+      LOCATOR_DATA_DIR: /data
+      LOCATOR_CORS_ORIGINS: '["https://${SITE_ADDRESS}"]'
+      FORWARDED_ALLOW_IPS: "*" # only Caddy can reach the app: trust its X-Forwarded-* headers
+    volumes:
+      - data:/data
+    logging: *logs
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+      LOGIN_USER: ${LOGIN_USER}
+      LOGIN_HASH: ${LOGIN_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates: keep them, Let's Encrypt limits how often a name is re-issued
+      - caddy-config:/config
+    logging: *logs
+
+volumes:
+  data:
+  caddy-data:
+  caddy-config:
